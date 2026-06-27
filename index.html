@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>西电校友吐槽墙</title>
+  <style>
+    :root {
+      --bg: #f4f0eb;
+      --panel: rgba(255, 251, 247, 0.94);
+      --ink: #2f241f;
+      --muted: #78665d;
+      --line: rgba(121, 85, 72, 0.18);
+      --brand: #a61b29;
+      --brand-deep: #7e1420;
+      --accent: #d28b2c;
+      --shadow: 0 18px 36px rgba(72, 41, 28, 0.12);
+      --soft-white: rgba(255, 248, 242, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(166, 27, 41, 0.16), transparent 26%),
+        radial-gradient(circle at 85% 0%, rgba(210, 139, 44, 0.14), transparent 18%),
+        linear-gradient(180deg, #efe4d8 0%, var(--bg) 30%, #f8f4ef 100%);
+      line-height: 1.5;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.34;
+      background-image:
+        linear-gradient(rgba(166, 27, 41, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(166, 27, 41, 0.05) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 92%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 22px 0 44px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 32px;
+      border: 1px solid rgba(166, 27, 41, 0.14);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(166, 27, 41, 0.96), rgba(127, 20, 32, 0.96) 62%, rgba(79, 14, 24, 0.98)),
+        #8d1723;
+      color: #fff8f2;
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -8% -30% auto;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 232, 198, 0.26), transparent 64%);
+      z-index: 0;
+    }
+
+    .hero-watermark {
+      position: absolute;
+      right: -50px;
+      top: -10px;
+      width: min(42vw, 540px);
+      opacity: 0.14;
+      mix-blend-mode: multiply;
+      filter: saturate(0.85) contrast(1.04);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: end;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand-seal {
+      width: 92px;
+      height: 92px;
+      padding: 8px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255, 248, 242, 0.16), rgba(255, 248, 242, 0.04));
+      border: 1px solid rgba(255, 248, 242, 0.14);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 0 1px rgba(255, 248, 242, 0.04);
+      flex: 0 0 auto;
+    }
+
+    .brand-seal img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: saturate(0.88) contrast(1.05);
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff8f2;
+    }
+
+    .brand-copy span {
+      display: block;
+      margin-top: 6px;
+      color: rgba(255, 248, 242, 0.76);
+      font-size: 13px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--soft-white);
+      border: 1px solid rgba(255, 248, 242, 0.18);
+      font-size: 13px;
+    }
+
+    .hero h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.02;
+      max-width: 10ch;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0;
+      color: rgba(255, 248, 242, 0.9);
+      font-size: 15px;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .hero-point {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 248, 242, 0.1);
+      border: 1px solid rgba(255, 248, 242, 0.14);
+      font-size: 13px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .hero-stat {
+      padding: 16px 14px;
+      border-radius: 8px;
+      background: rgba(255, 248, 242, 0.1);
+      border: 1px solid rgba(255, 248, 242, 0.14);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-stat b {
+      display: block;
+      font-size: 28px;
+    }
+
+    .hero-stat span {
+      display: block;
+      margin-top: 4px;
+      color: rgba(255, 248, 242, 0.72);
+      font-size: 12px;
+    }
+
+    .maps-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .map-card {
+      position: relative;
+      z-index: 1;
+      padding: 16px;
+      border-radius: 8px;
+      background: rgba(255, 248, 242, 0.1);
+      border: 1px solid rgba(255, 248, 242, 0.14);
+    }
+
+    .map-card h3 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .map-card p {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: rgba(255, 248, 242, 0.82);
+    }
+
+    .map-meta {
+      margin-top: 10px;
+      font-size: 12px;
+      color: rgba(255, 248, 242, 0.72);
+    }
+
+    .map-points,
+    .chips,
+    .actions,
+    .media-preview,
+    .thumb-grid,
+    .post-media-grid,
+    .campus-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .map-point,
+    .campus-tag {
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 248, 242, 0.08);
+      border: 1px solid rgba(255, 248, 242, 0.12);
+      font-size: 12px;
+    }
+
+    .map-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .map-link {
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 248, 242, 0.14);
+      border: 1px solid rgba(255, 248, 242, 0.16);
+      font-size: 12px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(310px, 400px) minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .composer {
+      position: sticky;
+      top: 18px;
+      padding: 18px;
+    }
+
+    .composer-head,
+    .feed-head {
+      margin-bottom: 14px;
+    }
+
+    .composer-head h2,
+    .feed-head h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .composer-head p,
+    .feed-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      color: #5b463c;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field textarea,
+    .field select,
+    .search,
+    .mini-input,
+    .mini-select {
+      width: 100%;
+      border: 1px solid rgba(121, 85, 72, 0.22);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.76);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
+    }
+
+    .field input,
+    .field select,
+    .search,
+    .mini-input,
+    .mini-select {
+      height: 44px;
+      padding: 0 12px;
+    }
+
+    .field textarea,
+    .mini-textarea {
+      width: 100%;
+      min-height: 140px;
+      resize: vertical;
+      padding: 11px 12px;
+      border: 1px solid rgba(121, 85, 72, 0.22);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.76);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus,
+    .search:focus,
+    .mini-input:focus,
+    .mini-textarea:focus,
+    .mini-select:focus {
+      border-color: rgba(166, 27, 41, 0.58);
+      box-shadow: 0 0 0 4px rgba(166, 27, 41, 0.10);
+      transform: translateY(-1px);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .compose-surface {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(121, 85, 72, 0.18);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .compose-surface textarea {
+      min-height: 138px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      resize: vertical;
+    }
+
+    .compose-surface textarea:focus {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .composer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(121, 85, 72, 0.12);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toolbar-btn {
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(121, 85, 72, 0.16);
+      background: rgba(255, 255, 255, 0.74);
+      color: #5b463c;
+      font-size: 12px;
+    }
+
+    .toolbar-meta {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .hidden-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .thumb {
+      width: 70px;
+      height: 70px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(121, 85, 72, 0.16);
+      background: rgba(255, 255, 255, 0.76);
+      flex: 0 0 auto;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .audio-pill {
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(121, 85, 72, 0.16);
+      color: #5b463c;
+      font-size: 12px;
+    }
+
+    .media-stack {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .privacy {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin: 2px 0 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .privacy input {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--brand);
+      flex: 0 0 auto;
+    }
+
+    .primary-btn,
+    .ghost-btn,
+    .chip,
+    .icon-btn,
+    .mini-btn {
+      min-height: 40px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+      color: #fff9f3;
+      font-weight: 800;
+      box-shadow: 0 12px 20px rgba(166, 27, 41, 0.18);
+    }
+
+    .ghost-btn,
+    .chip,
+    .icon-btn,
+    .mini-btn {
+      border-color: rgba(121, 85, 72, 0.2);
+      background: rgba(255, 255, 255, 0.76);
+    }
+
+    .ghost-btn:hover,
+    .chip:hover,
+    .icon-btn:hover,
+    .mini-btn:hover,
+    .primary-btn:hover {
+      border-color: rgba(166, 27, 41, 0.4);
+      color: var(--brand-deep);
+      transform: translateY(-1px);
+    }
+
+    .primary-btn:hover {
+      color: #fff9f3;
+    }
+
+    .location-note {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      background: rgba(210, 139, 44, 0.08);
+      color: #6d5330;
+      font-size: 12px;
+    }
+
+    .feed-head {
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .feed-tools {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .chip {
+      padding: 0 12px;
+      color: var(--muted);
+    }
+
+    .chip.active {
+      border-color: rgba(166, 27, 41, 0.45);
+      background: rgba(166, 27, 41, 0.08);
+      color: var(--brand-deep);
+      font-weight: 800;
+    }
+
+    .posts {
+      display: grid;
+      gap: 12px;
+    }
+
+    .post {
+      position: relative;
+      overflow: hidden;
+      padding: 18px;
+    }
+
+    .post::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--brand), var(--accent));
+    }
+
+    .post-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tag {
+      min-height: 28px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      background: rgba(166, 27, 41, 0.08);
+      color: var(--brand-deep);
+      font-weight: 800;
+    }
+
+    .mood {
+      color: #946011;
+      font-weight: 800;
+    }
+
+    .batch {
+      color: #8d6e63;
+    }
+
+    .post h3 {
+      margin: 0 0 8px;
+      overflow-wrap: anywhere;
+      font-size: 20px;
+    }
+
+    .post p {
+      margin: 0;
+      color: #4d3b33;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .campus-tags {
+      margin-top: 12px;
+    }
+
+    .campus-tag {
+      background: rgba(210, 139, 44, 0.08);
+      border-color: rgba(210, 139, 44, 0.18);
+      color: #7d5b1e;
+    }
+
+    .post-media {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .post-media-grid {
+      gap: 10px;
+    }
+
+    .post-media-grid img {
+      width: min(170px, 100%);
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(121, 85, 72, 0.14);
+      background: rgba(255, 255, 255, 0.76);
+      display: block;
+    }
+
+    audio {
+      width: min(320px, 100%);
+      height: 38px;
+    }
+
+    .actions {
+      margin-top: 14px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .icon-btn.active {
+      border-color: rgba(166, 27, 41, 0.38);
+      background: rgba(166, 27, 41, 0.08);
+      color: var(--brand-deep);
+    }
+
+    .discussion-panel,
+    .report-panel {
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px solid rgba(121, 85, 72, 0.16);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .panel-head strong {
+      font-size: 14px;
+    }
+
+    .meta-note {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .comment-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .comment-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(255, 248, 242, 0.9);
+      border: 1px solid rgba(121, 85, 72, 0.12);
+    }
+
+    .comment-item b {
+      display: block;
+      color: #5b463c;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .comment-item span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .comment-item p {
+      margin: 6px 0 0;
+      font-size: 14px;
+    }
+
+    .mini-textarea {
+      min-height: 88px;
+      margin-bottom: 10px;
+    }
+
+    .inline-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .mini-btn {
+      padding: 0 12px;
+      color: #5b463c;
+    }
+
+    .mini-btn.primary {
+      background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+      color: #fff9f3;
+      border-color: transparent;
+    }
+
+    .danger:hover {
+      border-color: rgba(127, 20, 32, 0.32);
+      color: var(--brand-deep);
+    }
+
+    .empty {
+      padding: 38px 18px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(18px);
+      max-width: min(420px, calc(100% - 28px));
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: #341a1c;
+      color: #fff7f0;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 30;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .layout,
+      .maps-band {
+        grid-template-columns: 1fr;
+      }
+
+      .composer {
+        position: static;
+      }
+
+      .feed-tools {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app {
+        width: min(100% - 18px, 1180px);
+        padding-top: 14px;
+      }
+
+      .hero {
+        padding: 20px 16px;
+      }
+
+      .hero-watermark {
+        width: 260px;
+        right: -40px;
+        top: 40px;
+      }
+
+      .brand-row {
+        align-items: flex-start;
+      }
+
+      .brand-seal {
+        width: 74px;
+        height: 74px;
+      }
+
+      .row,
+      .hero-stats,
+      .inline-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .post-top,
+      .panel-head {
+        display: grid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <img class="hero-watermark" src="./assets/xidian-emblem.jpg" alt="" aria-hidden="true">
+      <div class="hero-grid">
+        <div>
+          <div class="brand-row">
+            <div class="brand-seal">
+              <img src="./assets/xidian-emblem.jpg" alt="西安电子科技大学校徽">
+            </div>
+            <div class="brand-copy">
+              <strong>西安电子科技大学</strong>
+              <span>校友匿名吐槽墙</span>
+            </div>
+          </div>
+          <div class="eyebrow">西安电子科技大学校友匿名树洞</div>
+          <h1>西电人自己的吐槽墙</h1>
+          <p>写给还在长安校区赶实验的你，也写给已经毕业多年还会梦到主楼、图书馆和期末周的我们。这里支持图文、语音、讨论与举报，先把情绪落地，再把共鸣接上。</p>
+          <div class="hero-points">
+            <div class="hero-point">匿名发布</div>
+            <div class="hero-point">上传图片</div>
+            <div class="hero-point">上传语音</div>
+            <div class="hero-point">可讨论</div>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="校友吐槽统计">
+          <div class="hero-stat">
+            <b id="totalCount">0</b>
+            <span>校友吐槽</span>
+          </div>
+          <div class="hero-stat">
+            <b id="todayCount">0</b>
+            <span>今日新增</span>
+          </div>
+          <div class="hero-stat">
+            <b id="hotCount">0</b>
+            <span>共鸣总数</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="maps-band">
+        <article class="map-card">
+          <h3>长安校区</h3>
+          <p>地址：陕西省西安市西沣路兴隆段266号，邮编 710126。</p>
+          <div class="map-meta">更具体的常用点位：信远楼、A/B/C/G 教学楼、图书馆、工程训练中心、行政楼、大学生活动中心、竹园/海棠/丁香生活区、东门/南门。</div>
+          <div class="map-points" style="margin-top:10px;">
+            <div class="map-point">信远楼</div>
+            <div class="map-point">G教学楼</div>
+            <div class="map-point">图书馆</div>
+            <div class="map-point">工程训练中心</div>
+            <div class="map-point">大学生活动中心</div>
+            <div class="map-point">竹园生活区</div>
+            <div class="map-point">东门</div>
+          </div>
+          <div class="map-links">
+            <a class="map-link" href="https://www.amap.com/place/B001D09NXD" target="_blank" rel="noreferrer">高德地图查看</a>
+            <a class="map-link" href="https://www.xidian.edu.cn/xxgk/xydy.htm" target="_blank" rel="noreferrer">官方校园导游</a>
+          </div>
+        </article>
+
+        <article class="map-card">
+          <h3>雁塔校区</h3>
+          <p>地址：陕西省西安市太白南路2号，邮编 710071。</p>
+          <div class="map-meta">更具体的常用点位：教学主楼、科技楼、阶梯教学楼、逸夫图书馆、田径场、西区小广场、东区花园、南门、北门、老宿舍片区。</div>
+          <div class="map-points" style="margin-top:10px;">
+            <div class="map-point">教学主楼</div>
+            <div class="map-point">科技楼</div>
+            <div class="map-point">阶梯教学楼</div>
+            <div class="map-point">逸夫图书馆</div>
+            <div class="map-point">西区小广场</div>
+            <div class="map-point">东区花园</div>
+            <div class="map-point">南门</div>
+          </div>
+          <div class="map-links">
+            <a class="map-link" href="https://ditu.amap.com/place/B001D09SOI" target="_blank" rel="noreferrer">高德地图查看</a>
+            <a class="map-link" href="https://www.xidian.edu.cn/xxgk/xydy.htm" target="_blank" rel="noreferrer">官方校园导游</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="panel composer" aria-labelledby="composeTitle">
+        <div class="composer-head">
+          <h2 id="composeTitle">投递一条校友吐槽</h2>
+          <p>地点信息细到建筑点位，图片和语音会在当前浏览器会话里预览，方便你先做网页演示。</p>
+        </div>
+        <form id="rantForm">
+          <div class="field">
+            <label for="title">标题</label>
+            <input id="title" name="title" maxlength="36" placeholder="比如：毕业五年还是会被实验课支配" required>
+          </div>
+
+          <div class="field">
+            <label for="content">内容</label>
+            <div class="compose-surface">
+              <textarea id="content" name="content" maxlength="500" placeholder="欢迎吐槽选课、宿舍、秋招、导师、校友群、工作和生活。请避免泄露真实姓名、电话和单位。" required></textarea>
+              <div class="composer-toolbar">
+                <div class="toolbar-actions">
+                  <label class="toolbar-btn" for="imageUpload">图片</label>
+                  <label class="toolbar-btn" for="audioUpload">语音</label>
+                </div>
+                <div class="toolbar-meta">图文语音一起发</div>
+              </div>
+              <input id="imageUpload" class="hidden-input" type="file" accept="image/*" multiple>
+              <input id="audioUpload" class="hidden-input" type="file" accept="audio/*">
+              <div class="media-stack">
+                <div id="imagePreview" class="thumb-grid"></div>
+                <div id="audioPreview" class="media-preview"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="category">话题</label>
+              <select id="category" name="category">
+                <option>课程实验</option>
+                <option>宿舍食堂</option>
+                <option>考研保研</option>
+                <option>秋招职场</option>
+                <option>校友关系</option>
+                <option>生活杂谈</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="mood">心情</label>
+              <select id="mood" name="mood">
+                <option>无语</option>
+                <option>破防</option>
+                <option>想笑</option>
+                <option>疲惫</option>
+                  <option>释然</option>
+                  <option>猎奇</option>
+                </select>
+              </div>
+            </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="batch">届别</label>
+              <select id="batch" name="batch">
+                <option>2020届后</option>
+                <option>2010届后</option>
+                <option>00级校友</option>
+                <option>90级校友</option>
+                <option>在校生</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="campus">校区</label>
+              <select id="campus" name="campus">
+                <option>长安校区</option>
+                <option>雁塔校区</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="spot">更确切地点</label>
+            <select id="spot" name="spot"></select>
+          </div>
+
+          <label class="privacy">
+            <input id="agree" type="checkbox" required>
+            <span>我确认内容不包含真实个人身份信息，也不会指向具体个人进行攻击。</span>
+          </label>
+
+          <button class="primary-btn" type="submit">匿名投递</button>
+        </form>
+
+        <div class="location-note">
+          地点信息参考了西电官方校园导游中的建筑点位和官方校区地址。正式版建议接地图选点或地理编码接口，把楼宇和门点做成更精确的结构化数据。
+        </div>
+      </section>
+
+      <section class="feed" aria-labelledby="feedTitle">
+        <div class="panel feed-head">
+          <h2 id="feedTitle">校友广场</h2>
+          <p>从实验楼走到职场以后，吐槽的素材倒是一点没少。</p>
+          <div class="feed-tools">
+            <input id="searchInput" class="search" type="search" placeholder="搜索标题、内容、校区、建筑点位或话题">
+            <select id="sortSelect" aria-label="排序">
+              <option value="new">最新发布</option>
+              <option value="hot">共鸣最多</option>
+            </select>
+            <button id="clearBtn" class="ghost-btn" type="button">清空本地</button>
+          </div>
+          <div id="chips" class="chips" aria-label="话题筛选"></div>
+        </div>
+
+        <div id="posts" class="posts"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "xidian-alumni-rants";
+    const categories = ["全部", "课程实验", "宿舍食堂", "考研保研", "秋招职场", "校友关系", "生活杂谈"];
+    const reportReasons = ["隐私泄露", "人身攻击", "不实信息", "广告引流", "其他"];
+    const campusSpots = {
+      "长安校区": [
+        "信远楼",
+        "A教学楼",
+        "B教学楼",
+        "C教学楼",
+        "G教学楼",
+        "图书馆",
+        "工程训练中心",
+        "行政楼",
+        "大学生活动中心",
+        "竹园生活区",
+        "海棠生活区",
+        "丁香生活区",
+        "长安校区东门",
+        "长安校区南门",
+        "钟楼广场"
+      ],
+      "雁塔校区": [
+        "教学主楼",
+        "科技楼",
+        "阶梯教学楼",
+        "逸夫图书馆",
+        "田径场",
+        "西区小广场",
+        "东区花园",
+        "雁塔校区南门",
+        "雁塔校区北门",
+        "老宿舍片区"
+      ]
+    };
+    const campusAddresses = {
+      "长安校区": "陕西省西安市西沣路兴隆段266号",
+      "雁塔校区": "陕西省西安市太白南路2号"
+    };
+    const uiState = {};
+    const sessionMedia = {};
+    const draftMedia = { images: [], audio: null };
+
+    function createId() {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      return "id-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+    }
+
+    function normalizePost(post) {
+      return {
+        ...post,
+        likes: Number(post.likes || 0),
+        reports: Number(post.reports || 0),
+        comments: Array.isArray(post.comments) ? post.comments : [],
+        reportLogs: Array.isArray(post.reportLogs) ? post.reportLogs : []
+      };
+    }
+
+    const seedPosts = [
+      {
+        id: createId(),
+        title: "毕业三年还会梦到实验箱接线接反",
+        content: "醒来第一反应还是想去找助教，脑子里全是示波器波形和报告截止时间。",
+        category: "课程实验",
+        mood: "无语",
+        batch: "2020届后",
+        campus: "长安校区",
+        spot: "工程训练中心",
+        likes: 28,
+        reports: 1,
+        comments: [
+          { id: createId(), author: "校友 A7C1", content: "这类梦我到现在还会做，报告格式都能背出来。", createdAt: Date.now() - 1000 * 60 * 12 }
+        ],
+        reportLogs: [],
+        createdAt: Date.now() - 1000 * 60 * 45
+      },
+      {
+        id: createId(),
+        title: "校友群里一半在内推，一半在怀念食堂窗口",
+        content: "聊着聊着就从岗位 JD 拐到了当年哪家米线最稳，这种转场居然很自然。",
+        category: "校友关系",
+        mood: "想笑",
+        batch: "2010届后",
+        campus: "雁塔校区",
+        spot: "西区小广场",
+        likes: 35,
+        reports: 0,
+        comments: [
+          { id: createId(), author: "校友 B29F", content: "真正的校友关系，是内推和食堂记忆并存。", createdAt: Date.now() - 1000 * 60 * 50 }
+        ],
+        reportLogs: [],
+        createdAt: Date.now() - 1000 * 60 * 60 * 5
+      },
+      {
+        id: createId(),
+        title: "秋招的时候才发现，简历比期末周还考验心态",
+        content: "当年熬夜写课程设计是为了过，现在熬夜改简历是为了被看见，主打一个持续训练抗压能力。",
+        category: "秋招职场",
+        mood: "疲惫",
+        batch: "在校生",
+        campus: "长安校区",
+        spot: "图书馆",
+        likes: 22,
+        reports: 1,
+        comments: [],
+        reportLogs: [],
+        createdAt: Date.now() - 1000 * 60 * 60 * 15
+      }
+    ].map(normalizePost);
+
+    let posts = loadPosts();
+    let activeCategory = "全部";
+
+    const form = document.querySelector("#rantForm");
+    const titleInput = document.querySelector("#title");
+    const contentInput = document.querySelector("#content");
+    const categoryInput = document.querySelector("#category");
+    const moodInput = document.querySelector("#mood");
+    const batchInput = document.querySelector("#batch");
+    const campusInput = document.querySelector("#campus");
+    const spotInput = document.querySelector("#spot");
+    const imageUpload = document.querySelector("#imageUpload");
+    const audioUpload = document.querySelector("#audioUpload");
+    const imagePreview = document.querySelector("#imagePreview");
+    const audioPreview = document.querySelector("#audioPreview");
+    const agreeInput = document.querySelector("#agree");
+    const postsEl = document.querySelector("#posts");
+    const chipsEl = document.querySelector("#chips");
+    const searchInput = document.querySelector("#searchInput");
+    const sortSelect = document.querySelector("#sortSelect");
+    const clearBtn = document.querySelector("#clearBtn");
+    const toastEl = document.querySelector("#toast");
+
+    function loadPosts() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(seedPosts));
+        return seedPosts;
+      }
+
+      try {
+        const parsed = JSON.parse(saved);
+        return (Array.isArray(parsed) ? parsed : seedPosts).map(normalizePost);
+      } catch (error) {
+        return seedPosts;
+      }
+    }
+
+    function serializePosts(nextPosts) {
+      return nextPosts.map(function (post) {
+        return {
+          id: post.id,
+          title: post.title,
+          content: post.content,
+          category: post.category,
+          mood: post.mood,
+          batch: post.batch,
+          campus: post.campus,
+          spot: post.spot,
+          likes: post.likes,
+          reports: post.reports,
+          comments: post.comments,
+          reportLogs: post.reportLogs,
+          createdAt: post.createdAt
+        };
+      });
+    }
+
+    function savePosts() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(serializePosts(posts)));
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, function (char) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        }[char];
+      });
+    }
+
+    function timeAgo(timestamp) {
+      const diff = Date.now() - timestamp;
+      const minutes = Math.floor(diff / 60000);
+      const hours = Math.floor(minutes / 60);
+      const days = Math.floor(hours / 24);
+
+      if (minutes < 1) return "刚刚";
+      if (minutes < 60) return minutes + " 分钟前";
+      if (hours < 24) return hours + " 小时前";
+      return days + " 天前";
+    }
+
+    function getUi(postId) {
+      if (!uiState[postId]) {
+        uiState[postId] = { showComments: false, showReport: false };
+      }
+      return uiState[postId];
+    }
+
+    function rebuildSpotOptions(selectedCampus, selectedSpot) {
+      const spots = campusSpots[selectedCampus] || [];
+      spotInput.innerHTML = spots.map(function (spot) {
+        const selected = spot === selectedSpot ? " selected" : "";
+        return '<option' + selected + '>' + spot + '</option>';
+      }).join("");
+    }
+
+    function revokeDraftMedia() {
+      draftMedia.images.forEach(function (file) {
+        URL.revokeObjectURL(file.url);
+      });
+      if (draftMedia.audio) URL.revokeObjectURL(draftMedia.audio.url);
+      draftMedia.images = [];
+      draftMedia.audio = null;
+    }
+
+    function renderDraftMedia() {
+      imagePreview.innerHTML = draftMedia.images.map(function (image) {
+        return '<div class="thumb"><img src="' + image.url + '" alt="' + escapeHtml(image.name) + '"></div>';
+      }).join("");
+
+      audioPreview.innerHTML = draftMedia.audio
+        ? '<div class="audio-pill">语音：' + escapeHtml(draftMedia.audio.name) + "</div>"
+        : "";
+    }
+
+    function cloneDraftMediaForPost(postId) {
+      if (!draftMedia.images.length && !draftMedia.audio) return;
+      sessionMedia[postId] = {
+        images: draftMedia.images.map(function (image) {
+          return { name: image.name, url: image.url };
+        }),
+        audio: draftMedia.audio ? { name: draftMedia.audio.name, url: draftMedia.audio.url } : null
+      };
+      draftMedia.images = [];
+      draftMedia.audio = null;
+      imageUpload.value = "";
+      audioUpload.value = "";
+      renderDraftMedia();
+    }
+
+    function getPostMedia(postId) {
+      return sessionMedia[postId] || { images: [], audio: null };
+    }
+
+    function getFilteredPosts() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      const filtered = posts.filter(function (post) {
+        const inCategory = activeCategory === "全部" || post.category === activeCategory;
+        const haystack = [post.title, post.content, post.category, post.mood, post.batch, post.campus, post.spot].join(" ").toLowerCase();
+        return inCategory && (!keyword || haystack.includes(keyword));
+      });
+
+      return filtered.sort(function (a, b) {
+        if (sortSelect.value === "hot") return b.likes - a.likes || b.comments.length - a.comments.length || b.createdAt - a.createdAt;
+        return b.createdAt - a.createdAt;
+      });
+    }
+
+    function renderChips() {
+      chipsEl.innerHTML = categories.map(function (category) {
+        return '<button class="chip ' + (category === activeCategory ? "active" : "") + '" type="button" data-category="' + category + '">' + category + "</button>";
+      }).join("");
+    }
+
+    function renderStats() {
+      const now = new Date();
+      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      document.querySelector("#totalCount").textContent = posts.length;
+      document.querySelector("#todayCount").textContent = posts.filter(function (post) {
+        return post.createdAt >= startOfToday;
+      }).length;
+      document.querySelector("#hotCount").textContent = posts.reduce(function (sum, post) {
+        return sum + post.likes;
+      }, 0);
+    }
+
+    function renderComments(post) {
+      if (!post.comments.length) {
+        return '<div class="meta-note">还没有讨论，来做第一个留言的人。</div>';
+      }
+
+      return '<div class="comment-list">' + post.comments.map(function (comment) {
+        return '' +
+          '<div class="comment-item">' +
+          '  <b>' + escapeHtml(comment.author) + '</b>' +
+          '  <span>' + timeAgo(comment.createdAt) + '</span>' +
+          '  <p>' + escapeHtml(comment.content) + '</p>' +
+          '</div>';
+      }).join("") + "</div>";
+    }
+
+    function renderMedia(postId) {
+      const media = getPostMedia(postId);
+      if (!media.images.length && !media.audio) return "";
+
+      return '' +
+        '<div class="post-media">' +
+        (media.images.length
+          ? '<div class="post-media-grid">' + media.images.map(function (image) {
+              return '<img src="' + image.url + '" alt="' + escapeHtml(image.name) + '">';
+            }).join("") + "</div>"
+          : "") +
+        (media.audio
+          ? '<audio controls preload="none" src="' + media.audio.url + '"></audio>'
+          : "") +
+        "</div>";
+    }
+
+    function renderPosts() {
+      const visiblePosts = getFilteredPosts();
+      if (!visiblePosts.length) {
+        postsEl.innerHTML = '<div class="panel empty">这一栏暂时还没有匹配内容，换个话题看看。</div>';
+        renderStats();
+        return;
+      }
+
+      postsEl.innerHTML = visiblePosts.map(function (post) {
+        const ui = getUi(post.id);
+        return '' +
+          '<article class="panel post">' +
+          '  <div class="post-top">' +
+          '    <div class="post-meta">' +
+          '      <span class="tag">' + escapeHtml(post.category) + '</span>' +
+          '      <span class="mood">' + escapeHtml(post.mood) + '</span>' +
+          '      <span class="batch">' + escapeHtml(post.batch) + '</span>' +
+          '      <span>' + timeAgo(post.createdAt) + '</span>' +
+          '    </div>' +
+          '    <div class="post-meta">校友 #' + post.id.slice(0, 4).toUpperCase() + '</div>' +
+          '  </div>' +
+          '  <h3>' + escapeHtml(post.title) + '</h3>' +
+          '  <p>' + escapeHtml(post.content) + '</p>' +
+          '  <div class="campus-tags">' +
+          '    <span class="campus-tag">' + escapeHtml(post.campus) + '</span>' +
+          '    <span class="campus-tag">' + escapeHtml(post.spot) + '</span>' +
+          '  </div>' +
+             renderMedia(post.id) +
+          '  <div class="actions">' +
+          '    <button class="icon-btn" type="button" data-action="like" data-id="' + post.id + '">共鸣 <span>' + post.likes + '</span></button>' +
+          '    <button class="icon-btn ' + (ui.showComments ? "active" : "") + '" type="button" data-action="toggle-comments" data-id="' + post.id + '">讨论 <span>' + post.comments.length + '</span></button>' +
+          '    <button class="icon-btn ' + (ui.showReport ? "active" : "") + '" type="button" data-action="toggle-report" data-id="' + post.id + '">举报 <span>' + post.reports + '</span></button>' +
+          '    <button class="icon-btn danger" type="button" data-action="delete" data-id="' + post.id + '">删除</button>' +
+          '  </div>' +
+          (ui.showComments ? (
+            '<div class="discussion-panel">' +
+            '  <div class="panel-head"><strong>讨论区</strong><span class="meta-note">大家只能看到内容，看不到身份。</span></div>' +
+               renderComments(post) +
+            '  <form data-comment-form="' + post.id + '">' +
+            '    <div class="inline-grid">' +
+            '      <textarea class="mini-textarea" name="comment" maxlength="180" placeholder="说说你的共鸣、建议或补充。"></textarea>' +
+            '      <button class="mini-btn primary" type="submit">发表讨论</button>' +
+            '    </div>' +
+            '  </form>' +
+            '</div>'
+          ) : "") +
+          (ui.showReport ? (
+            '<div class="report-panel">' +
+            '  <div class="panel-head"><strong>举报这条内容</strong><span class="meta-note">本地版先记录原因，正式版建议接审核后台。</span></div>' +
+            '  <form data-report-form="' + post.id + '">' +
+            '    <div class="field">' +
+            '      <label>举报原因</label>' +
+            '      <select class="mini-select" name="reason">' +
+                     reportReasons.map(function (reason) { return '<option>' + reason + '</option>'; }).join("") +
+            '      </select>' +
+            '    </div>' +
+            '    <textarea class="mini-textarea" name="detail" maxlength="160" placeholder="可补充具体情况，方便后续处理。"></textarea>' +
+            '    <button class="mini-btn primary" type="submit">提交举报</button>' +
+            '  </form>' +
+            '</div>'
+          ) : "") +
+          '</article>';
+      }).join("");
+
+      renderStats();
+    }
+
+    function render() {
+      renderChips();
+      renderPosts();
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(function () {
+        toastEl.classList.remove("show");
+      }, 1800);
+    }
+
+    campusInput.addEventListener("change", function () {
+      rebuildSpotOptions(campusInput.value, campusSpots[campusInput.value][0]);
+    });
+
+    imageUpload.addEventListener("change", function () {
+      const files = Array.from(imageUpload.files || []).slice(0, 3);
+      draftMedia.images.forEach(function (file) { URL.revokeObjectURL(file.url); });
+      draftMedia.images = files.map(function (file) {
+        return { name: file.name, url: URL.createObjectURL(file) };
+      });
+      renderDraftMedia();
+      if ((imageUpload.files || []).length > 3) showToast("最多选择 3 张图片");
+    });
+
+    audioUpload.addEventListener("change", function () {
+      if (draftMedia.audio) URL.revokeObjectURL(draftMedia.audio.url);
+      const file = (audioUpload.files || [])[0];
+      draftMedia.audio = file ? { name: file.name, url: URL.createObjectURL(file) } : null;
+      renderDraftMedia();
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const title = titleInput.value.trim();
+      const content = contentInput.value.trim();
+
+      if (!title || !content || !agreeInput.checked) return;
+
+      const newPost = normalizePost({
+        id: createId(),
+        title: title,
+        content: content,
+        category: categoryInput.value,
+        mood: moodInput.value,
+        batch: batchInput.value,
+        campus: campusInput.value,
+        spot: spotInput.value,
+        likes: 0,
+        reports: 0,
+        comments: [],
+        reportLogs: [],
+        createdAt: Date.now()
+      });
+
+      posts.unshift(newPost);
+      cloneDraftMediaForPost(newPost.id);
+      savePosts();
+      form.reset();
+      campusInput.value = "长安校区";
+      rebuildSpotOptions("长安校区", campusSpots["长安校区"][0]);
+      categoryInput.value = "课程实验";
+      moodInput.value = "无语";
+      batchInput.value = "2020届后";
+      activeCategory = "全部";
+      render();
+      showToast("已匿名投递到校友墙");
+    });
+
+    chipsEl.addEventListener("click", function (event) {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      render();
+    });
+
+    postsEl.addEventListener("submit", function (event) {
+      const commentForm = event.target.closest("[data-comment-form]");
+      const reportForm = event.target.closest("[data-report-form]");
+      if (!commentForm && !reportForm) return;
+      event.preventDefault();
+
+      if (commentForm) {
+        const id = commentForm.dataset.commentForm;
+        const post = posts.find(function (item) { return item.id === id; });
+        if (!post) return;
+        const textarea = commentForm.querySelector('textarea[name="comment"]');
+        const content = textarea.value.trim();
+        if (!content) {
+          showToast("先写一点讨论内容");
+          return;
+        }
+
+        post.comments.unshift({
+          id: createId(),
+          author: "校友 " + id.slice(-4).toUpperCase(),
+          content: content,
+          createdAt: Date.now()
+        });
+        savePosts();
+        renderPosts();
+        showToast("讨论已发布");
+        return;
+      }
+
+      if (reportForm) {
+        const id = reportForm.dataset.reportForm;
+        const post = posts.find(function (item) { return item.id === id; });
+        if (!post) return;
+        const reason = reportForm.querySelector('select[name="reason"]').value;
+        const detail = reportForm.querySelector('textarea[name="detail"]').value.trim();
+        post.reports += 1;
+        post.reportLogs.unshift({
+          id: createId(),
+          reason: reason,
+          detail: detail,
+          createdAt: Date.now()
+        });
+        savePosts();
+        renderPosts();
+        showToast("举报已记录");
+      }
+    });
+
+    postsEl.addEventListener("click", function (event) {
+      const button = event.target.closest("[data-action]");
+      if (!button) return;
+
+      const id = button.dataset.id;
+      const post = posts.find(function (item) { return item.id === id; });
+      if (!post) return;
+
+      if (button.dataset.action === "like") {
+        post.likes += 1;
+        savePosts();
+        renderPosts();
+        showToast("收到一份校友共鸣");
+      }
+
+      if (button.dataset.action === "toggle-comments") {
+        const ui = getUi(id);
+        ui.showComments = !ui.showComments;
+        if (ui.showComments) ui.showReport = false;
+        renderPosts();
+      }
+
+      if (button.dataset.action === "toggle-report") {
+        const ui = getUi(id);
+        ui.showReport = !ui.showReport;
+        if (ui.showReport) ui.showComments = false;
+        renderPosts();
+      }
+
+      if (button.dataset.action === "delete") {
+        posts = posts.filter(function (item) { return item.id !== id; });
+        if (sessionMedia[id]) {
+          sessionMedia[id].images.forEach(function (image) { URL.revokeObjectURL(image.url); });
+          if (sessionMedia[id].audio) URL.revokeObjectURL(sessionMedia[id].audio.url);
+          delete sessionMedia[id];
+        }
+        delete uiState[id];
+        savePosts();
+        renderPosts();
+        showToast("已从本地删除");
+      }
+    });
+
+    searchInput.addEventListener("input", renderPosts);
+    sortSelect.addEventListener("change", renderPosts);
+
+    clearBtn.addEventListener("click", function () {
+      if (!posts.length) return;
+      const confirmed = confirm("确定清空当前浏览器中保存的所有校友吐槽吗？");
+      if (!confirmed) return;
+      Object.keys(sessionMedia).forEach(function (id) {
+        sessionMedia[id].images.forEach(function (image) { URL.revokeObjectURL(image.url); });
+        if (sessionMedia[id].audio) URL.revokeObjectURL(sessionMedia[id].audio.url);
+        delete sessionMedia[id];
+      });
+      posts = [];
+      localStorage.removeItem(STORAGE_KEY);
+      render();
+      showToast("本地内容已清空");
+    });
+
+    rebuildSpotOptions("长安校区", campusSpots["长安校区"][0]);
+    renderDraftMedia();
+    render();
+  </script>
+</body>
+</html>
